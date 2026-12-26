@@ -38,4 +38,4 @@ jobs:
       - name: Deploy wiki
         run: |
           nix-shell -p rsync --run "rsync -rc --delete --chmod=D755,F644 -e 'ssh -p 22100' result/var/www/html/ ci-sites@94.130.222.75:wiki/"
-      # nix-shell -p rsync --run "rsync -rc --delete --chmod=D755,F644 -e 'ssh -p 22100' result/var/www/ ci-sites@ictunion.cz:wiki/"
+      # nix-shell -p rsync --run "rsync -rc --delete --chmod=D755,F644 -e 'ssh -p 22100' result/var/www/html ci-sites@ictunion.cz:wiki/"
