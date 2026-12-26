@@ -34,7 +34,7 @@ To publish website and deploy both testing and production version run:
 $ gh workflow run publish-website.yaml
 ```
 
-**This task is also ran by cron every day at 10:00 and 22:00 UTC.**
+**This task is also ran by cron every day at 02:00 and 14:00 UTC.**
 
 ### Publish System (backend)
 
