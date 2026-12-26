@@ -12,7 +12,9 @@ jobs:
         uses: shimataro/ssh-key-action@v2
         with:
           key: ${{ secrets.GIT_SSH_KEY }}
-          known_hosts: ${{ secrets.KNOWN_HOSTS }}
+          known_hosts: |
+            ${{ secrets.KNOWN_HOSTS }}
+            [94.130.222.75]:22100 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN++iglBYspii6zYvCgWXZSQh6xRtxWQPbnZWM3Sh2mi
           if_key_exists: fail
 
       - name: Clone repository
@@ -34,3 +36,7 @@ jobs:
       - name: Deploy paytransparency website
         run: |
           nix-shell -p rsync --run 'rsync -rt result/var paytransparency@ictunion.cz:/home/paytransparency'
+
+      - name: Deploy paytransparency website
+        run: |
+          nix-shell -p rsync --run "rsync -rc --delete --chmod=D755,F644 -e 'ssh -p 22100' result/var/www/ ci-sites@94.130.222.75:paytransparency/"
