@@ -15,7 +15,7 @@ jobs:
         uses: shimataro/ssh-key-action@v2
         with:
           key: ${{ secrets.GIT_SSH_KEY }}
-          known_hosts: ${{ secrets.KNOWN_HOSTS }}
+          known_hosts: ${{ vars.KNOWN_HOSTS }}
           if_key_exists: fail
 
       - name: Clone repository
@@ -24,7 +24,7 @@ jobs:
           repository: ictunion/wiki
           ref: main
           ssh-key: ${{ secrets.GIT_SSH_KEY }}
-          ssh-known-hosts: ${{ secrets.KNOWN_HOSTS }}
+          ssh-known-hosts: ${{ vars.KNOWN_HOSTS }}
 
       - name: Install nix
         uses: cachix/install-nix-action@v18
@@ -34,6 +34,8 @@ jobs:
       - name: Build wiki
         run: nix build
 
+      # Temporary: new production server by hardcoded IP, until ictunion.cz DNS points to it
       - name: Deploy wiki
         run: |
-          nix-shell -p rsync --run 'rsync -rt result/var wiki@ictunion.cz:/home/wiki'
+          nix-shell -p rsync --run "rsync -rc --delete --chmod=D755,F644 -e 'ssh -p 22100' result/var/www/ ci-sites@94.130.222.75:wiki/"
+      # nix-shell -p rsync --run "rsync -rc --delete --chmod=D755,F644 -e 'ssh -p 22100' result/var/www/ ci-sites@ictunion.cz:wiki/"
